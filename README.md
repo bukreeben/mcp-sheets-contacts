@@ -42,6 +42,19 @@ curl -s -X POST localhost:3000/mcp \
 
 5. Deploy (`npm run build && npm start`), note your URL: `https://your-app.example.com/mcp`.
 
+## Deploy
+
+**Render (free, one click from the repo):** New + → Blueprint → select this repository. `render.yaml` builds the server and starts it in `DEMO_MODE` (in-memory sample data, reset on every restart), so you get a public URL to try without any Google setup. To use a real Sheet, remove `DEMO_MODE` and fill in `GOOGLE_SERVICE_ACCOUNT_JSON`, `SPREADSHEET_ID` and `AUTH_TOKEN` in the dashboard.
+
+**Any container host (Fly.io, Railway, Cloud Run…):**
+
+```bash
+docker build -t mcp-sheets-contacts .
+docker run -p 3000:3000 -e DEMO_MODE=1 mcp-sheets-contacts
+```
+
+Health check: `GET /healthz`. MCP endpoint: `POST /mcp`.
+
 ## Connect it to Claude
 
 In claude.ai → Settings → Connectors → **Add custom connector**:

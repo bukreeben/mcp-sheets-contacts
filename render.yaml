@@ -1,0 +1,16 @@
+# Render blueprint: New + > Blueprint > pick this repo. Free plan, public demo (in-memory data).
+services:
+  - type: web
+    name: mcp-sheets-contacts
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEMO_MODE
+        value: "1"
+      # For a real Sheet: remove DEMO_MODE, then add GOOGLE_SERVICE_ACCOUNT_JSON,
+      # SPREADSHEET_ID and AUTH_TOKEN in the Render dashboard (never in this file).
